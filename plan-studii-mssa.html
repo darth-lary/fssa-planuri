@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSSA · Plan de studii 2026–2030 · AFAHC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#15025C; --navy-2:#1d0a54; --navy-3:#2a1769; --navy-line:#3b2784;
+  --gold:#CBA872; --gold-br:#e7caa0; --gold-deep:#a9824a;
+  --paper:#F4EFE6; --card:#FFFDF8; --card-2:#FBF7EF;
+  --ink:#1b1330; --ink-2:#3b3450; --muted:#776f8c; --line:#e4dccc;
+  --radar:#B0782A;   /* Radiolocație */
+  --ew:#2C7E96;      /* Război electronic */
+  --c-fund:#5C5EAE; --c-spec:#B98631; --c-comp:#7C8B9A;
+  --ok:#2f7d5b;
+  --shadow:0 1px 2px rgba(20,2,60,.06),0 8px 24px rgba(20,2,60,.06);
+  --shadow-lg:0 24px 60px rgba(20,2,60,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.mono{font-family:"IBM Plex Mono",monospace;font-feature-settings:"tnum" 1}
+h1,h2,h3{font-family:"Poppins",sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ============ HERO ============ */
+.hero{position:relative;background:var(--navy);color:#efeaff;overflow:hidden;
+  border-bottom:2px solid var(--gold-deep)}
+.hero::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 78% 18%,rgba(203,168,114,.16),transparent 55%);
+  pointer-events:none}
+.radar{position:absolute;top:-90px;right:-120px;width:640px;height:640px;
+  opacity:.5;pointer-events:none}
+.radar circle{fill:none;stroke:#4b329a;stroke-width:1}
+.radar .tick{stroke:#3c2a82}
+.sweep{transform-origin:320px 320px;animation:spin 7s linear infinite}
+.sweep path{fill:url(#sw)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{fill:var(--gold-br);opacity:0;animation:blip 7s linear infinite}
+.blip.b2{animation-delay:2.3s}.blip.b3{animation-delay:4.6s}
+@keyframes blip{0%,8%{opacity:1}40%,100%{opacity:0}}
+.hero-inner{position:relative;z-index:2;padding:62px 0 56px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 22px;font-weight:500}
+.eyebrow .dot{color:#6b53b8}
+.wordmark{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.wordmark .big{font-size:clamp(68px,13vw,150px);font-weight:800;color:#fff;
+  letter-spacing:-.02em;line-height:.82;
+  text-shadow:0 2px 0 var(--gold-deep)}
+.wordmark .big span{color:var(--gold)}
+.fullname{font-size:clamp(18px,2.4vw,27px);font-weight:600;color:#dcd2ff;
+  max-width:18ch;margin-bottom:10px;font-family:"Poppins"}
+.cohort{display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+  padding:7px 16px;border:1px solid var(--navy-line);border-radius:100px;
+  background:rgba(255,255,255,.04);font-size:13.5px;color:#cdc1f5}
+.cohort b{color:var(--gold-br);font-family:"IBM Plex Mono";font-weight:600}
+.statline{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.stat{flex:1;min-width:128px;background:rgba(255,255,255,.035);
+  border:1px solid var(--navy-line);border-radius:14px;padding:18px 20px;
+  position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.stat .n{font-family:"IBM Plex Mono";font-size:38px;font-weight:600;color:#fff;line-height:1}
+.stat .l{font-size:12.5px;color:#b3a7dd;margin-top:7px;letter-spacing:.02em}
+.stat .s{font-size:11.5px;color:#7d6fb5;margin-top:2px}
+
+/* ============ TRACK FORK ============ */
+.fork{background:var(--navy-2);color:#e8e2ff;border-bottom:1px solid var(--navy-line);
+  padding:30px 0}
+.fork-grid{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.fork h2{font-size:21px;color:#fff;margin-bottom:6px}
+.fork p{font-size:14px;color:#bcb0e6;margin:0;max-width:60ch}
+.fork p b{color:var(--gold-br);font-weight:600}
+.toggle{display:inline-flex;background:rgba(0,0,0,.28);border:1px solid var(--navy-line);
+  border-radius:100px;padding:5px;gap:4px}
+.toggle button{font-family:"Poppins";font-weight:600;font-size:13.5px;border:0;cursor:pointer;
+  padding:11px 20px;border-radius:100px;background:transparent;color:#c3b8ec;
+  display:flex;align-items:center;gap:9px;transition:.2s;white-space:nowrap}
+.toggle button .swatch{width:11px;height:11px;border-radius:3px}
+.toggle button[data-t="radar"] .swatch{background:var(--radar)}
+.toggle button[data-t="ew"] .swatch{background:var(--ew)}
+.toggle button.on{color:#fff}
+.toggle button.on[data-t="radar"]{background:var(--radar)}
+.toggle button.on[data-t="ew"]{background:var(--ew)}
+.toggle button.on .swatch{background:#fff!important}
+
+/* ============ SECTION SHELL ============ */
+section{padding:54px 0}
+.sec-head{margin-bottom:30px}
+.sec-eyebrow{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold-deep);font-weight:500;margin-bottom:12px}
+.sec-head h2{font-size:clamp(26px,4vw,36px);color:var(--ink);letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:15px;margin:10px 0 0;max-width:64ch}
+
+/* ============ SEMESTER NAV ============ */
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.ygroup{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:13px;box-shadow:var(--shadow)}
+.ygroup .yl{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;
+  color:var(--muted);text-transform:uppercase;margin:2px 4px 11px;font-weight:500}
+.sempills{display:flex;gap:9px}
+.sp{flex:1;border:1.5px solid var(--line);background:var(--card-2);border-radius:10px;
+  padding:12px 6px;cursor:pointer;text-align:center;transition:.16s;font-family:"Poppins"}
+.sp .spn{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.sp .spk{font-family:"IBM Plex Mono";font-size:22px;font-weight:600;color:var(--ink-2);margin-top:1px}
+.sp:hover{border-color:var(--gold);transform:translateY(-2px)}
+.sp.on{background:var(--navy);border-color:var(--navy)}
+.sp.on .spn{color:var(--gold-br)}
+.sp.on .spk{color:#fff}
+
+/* ============ SEMESTER PANEL ============ */
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:18px;border-bottom:2px solid var(--line)}
+.panel-head .ttl h3{font-size:25px;color:var(--ink)}
+.panel-head .ttl .sub{font-size:13px;color:var(--muted);font-family:"IBM Plex Mono";margin-top:4px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{display:flex;flex-direction:column;align-items:center;background:var(--card);
+  border:1px solid var(--line);border-radius:11px;padding:9px 15px;min-width:78px}
+.chip .cn{font-family:"IBM Plex Mono";font-size:20px;font-weight:600;color:var(--ink)}
+.chip .cl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:1px}
+.chip.gold .cn{color:var(--gold-deep)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:17px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;transition:.18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#d8cdb6}
+.card .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
+.st-fund{background:var(--c-fund)}.st-spec{background:var(--c-spec)}.st-comp{background:var(--c-comp)}
+.card.elec{border-style:dashed}
+.card.elec.radar{border-color:var(--radar)}
+.card.elec.ew{border-color:var(--ew)}
+.card .stripe.tr-radar{background:var(--radar)}
+.card .stripe.tr-ew{background:var(--ew)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cat{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cat .cdot{width:8px;height:8px;border-radius:50%}
+.cd-fund{background:var(--c-fund)}.cd-spec{background:var(--c-spec)}.cd-comp{background:var(--c-comp)}
+.ects{font-family:"IBM Plex Mono";font-weight:600;text-align:right;line-height:1;flex-shrink:0}
+.ects .ev{font-size:30px;color:var(--ink)}
+.ects .el{font-size:9.5px;color:var(--muted);letter-spacing:.14em;display:block;margin-top:3px}
+.cname{font-family:"Poppins";font-weight:600;font-size:16px;color:var(--ink);
+  margin:13px 0 4px;line-height:1.22}
+.code{display:inline-block;font-family:"IBM Plex Mono";font-size:11px;color:var(--gold-deep);
+  background:rgba(169,130,74,.1);padding:2px 8px;border-radius:5px;font-weight:500}
+.card-foot{margin-top:auto;padding-top:13px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hours{display:flex;gap:5px;flex-wrap:wrap}
+.hp{font-family:"IBM Plex Mono";font-size:11.5px;font-weight:500;color:var(--ink-2);
+  background:var(--card-2);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+.hp b{color:var(--muted);font-weight:500}
+.ev-badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;font-family:"Poppins"}
+.ev-E{background:rgba(176,120,42,.13);color:var(--gold-deep)}
+.ev-V{background:rgba(44,126,150,.12);color:#1f6175}
+.ev-none{background:#eee8da;color:var(--muted)}
+.elec-tag{font-family:"IBM Plex Mono";font-size:10.5px;font-weight:500;
+  padding:3px 9px;border-radius:100px;letter-spacing:.04em;text-transform:uppercase}
+.elec-tag.radar{background:rgba(176,120,42,.14);color:var(--radar)}
+.elec-tag.ew{background:rgba(44,126,150,.14);color:var(--ew)}
+.elec-tag.free{background:#ece6da;color:var(--muted)}
+.alt{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.alt .alabel{font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.alt .aname{font-size:13.5px;color:var(--ink-2);font-weight:500}
+.alt .acode{font-family:"IBM Plex Mono";font-size:10.5px;color:var(--gold-deep);margin-left:6px}
+.alt.dim{opacity:.5}
+
+/* ============ BEYOND ============ */
+.beyond{background:var(--navy);color:#e9e3ff;border-top:2px solid var(--gold-deep);
+  border-bottom:2px solid var(--gold-deep)}
+.beyond .sec-eyebrow{color:var(--gold)}
+.beyond .sec-head h2{color:#fff}
+.beyond .sec-head p{color:#b8acdf}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.bcard{background:rgba(255,255,255,.04);border:1px solid var(--navy-line);
+  border-radius:14px;padding:22px}
+.bcard .bn{font-family:"IBM Plex Mono";font-size:33px;font-weight:600;color:var(--gold-br);line-height:1}
+.bcard .bt{font-family:"Poppins";font-weight:600;font-size:16px;color:#fff;margin:12px 0 7px}
+.bcard .bd{font-size:13.5px;color:#bcb0e6}
+.bcard .stages{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.stage{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;
+  padding:8px 12px;background:rgba(0,0,0,.2);border-radius:8px}
+.stage .sa{color:#d6ccf5;font-weight:500;white-space:nowrap}
+.stage .so{font-family:"IBM Plex Mono";color:var(--gold-br);white-space:nowrap}
+
+/* ============ CATEGORY BARS ============ */
+.bars{display:flex;flex-direction:column;gap:16px;max-width:680px}
+.bar-row .bl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.bar-row .bl .bname{font-weight:600;color:var(--ink);display:flex;align-items:center;gap:9px}
+.bar-row .bl .bname .cdot{width:10px;height:10px;border-radius:3px}
+.bar-row .bl .bv{font-family:"IBM Plex Mono";color:var(--muted)}
+.track{height:13px;background:var(--card);border:1px solid var(--line);
+  border-radius:100px;overflow:hidden}
+.fill{height:100%;border-radius:100px;transition:width 1s cubic-bezier(.2,.7,.3,1)}
+
+/* ============ LEGEND / FOOTER ============ */
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);
+  padding:18px 22px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;margin-top:24px}
+.legend .li{display:flex;align-items:center;gap:8px}
+.legend .li .k{font-family:"IBM Plex Mono";font-weight:600;color:var(--ink-2)}
+footer{background:var(--navy-2);color:#a99cd4;padding:42px 0;
+  border-top:1px solid var(--navy-line);font-size:13.5px}
+footer .frow{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+footer b{color:#e0d6ff}
+footer .note{max-width:62ch;line-height:1.65}
+footer .gold{color:var(--gold-br)}
+
+@media(max-width:880px){
+  .fork-grid{grid-template-columns:1fr}
+  .years{grid-template-columns:repeat(2,1fr)}
+  .panel-head{align-items:flex-start}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .years{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .statline .stat{min-width:calc(50% - 7px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="radar" viewBox="0 0 640 640" aria-hidden="true">
+    <defs><radialGradient id="sw" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#cba872" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#cba872" stop-opacity="0"/>
+    </radialGradient></defs>
+    <circle cx="320" cy="320" r="300"/><circle cx="320" cy="320" r="230"/>
+    <circle cx="320" cy="320" r="160"/><circle cx="320" cy="320" r="90"/>
+    <line class="tick" x1="320" y1="20" x2="320" y2="620"/>
+    <line class="tick" x1="20" y1="320" x2="620" y2="320"/>
+    <g class="sweep"><path d="M320 320 L320 20 A300 300 0 0 1 580 470 Z"/></g>
+    <circle class="blip" cx="455" cy="240" r="5"/>
+    <circle class="blip b2" cx="250" cy="190" r="5"/>
+    <circle class="blip b3" cx="410" cy="450" r="5"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Academia Forțelor Aeriene „Henri Coandă" <span class="dot">·</span> FSSA <span class="dot">·</span> Program de licență</p>
+    <div class="wordmark">
+      <h1 class="big">MS<span>SA</span></h1>
+      <p class="fullname">Managementul Sistemelor de Supraveghere Aeriană</p>
+    </div>
+    <span class="cohort">Promoția <b>2026–2030</b> · 4 ani · învățământ militar</span>
+    <div class="statline">
+      <div class="stat"><div class="n">4</div><div class="l">ani de studiu</div><div class="s">8 semestre</div></div>
+      <div class="stat"><div class="n">240</div><div class="l">credite ECTS</div><div class="s">30 / semestru</div></div>
+      <div class="stat"><div class="n">55</div><div class="l">discipline</div><div class="s">universitare</div></div>
+      <div class="stat"><div class="n">2936</div><div class="l">ore de pregătire</div><div class="s">universitară</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="fork">
+  <div class="wrap fork-grid">
+    <div>
+      <h2>Două trasee de specializare</h2>
+      <p>Din anul III alegi un traseu. Opțiunea ta schimbă <b>5 discipline</b> de specialitate — restul programului este comun. Comută mai jos ca să vezi planul pentru fiecare traseu.</p>
+    </div>
+    <div class="toggle" role="group" aria-label="Alege traseul de specializare">
+      <button data-t="radar" class="on" aria-pressed="true"><span class="swatch"></span>Radiolocație</button>
+      <button data-t="ew" aria-pressed="false"><span class="swatch"></span>Război electronic</button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Parcursul pe semestre</div>
+      <h2>Ce studiezi, semestru cu semestru</h2>
+      <p>Alege un semestru. Fiecare disciplină arată orele pe activități, creditele ECTS și forma de evaluare. Toate semestrele însumează exact 30 de credite.</p>
+    </div>
+    <div class="years" id="years"></div>
+    <div id="panel"></div>
+    <div class="legend">
+      <span class="li"><span class="k">C</span> Curs</span>
+      <span class="li"><span class="k">S</span> Seminar</span>
+      <span class="li"><span class="k">L</span> Laborator</span>
+      <span class="li"><span class="k">A</span> Aplicații / Practică</span>
+      <span class="li"><span class="ev-badge ev-E">Examen</span></span>
+      <span class="li"><span class="ev-badge ev-V">Colocviu / Verificare</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="beyond">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Dincolo de cele 240 de credite</div>
+      <h2>Pregătirea completă a ofițerului</h2>
+      <p>Pe lângă disciplinele universitare, programul include pregătire militară, stagii de practică și examenul de licență — fiecare cu credite proprii, în afara celor 240 ECTS academice.</p>
+    </div>
+    <div class="bgrid">
+      <div class="bcard">
+        <div class="bn">+60</div>
+        <div class="bt">Pregătire militară generală</div>
+        <div class="bd">Instrucție de bază, tactică, educație fizică militară și modul de pregătire — 1956 ore. Credite acordate separat de cele academice.</div>
+      </div>
+      <div class="bcard">
+        <div class="bt" style="margin-top:0">Stagii de practică</div>
+        <div class="bd">Practică de specialitate în unități, evaluată prin verificare.</div>
+        <div class="stages" id="prac"></div>
+      </div>
+      <div class="bcard">
+        <div class="bn">+10</div>
+        <div class="bt">Examenul de licență</div>
+        <div class="bd">Evaluarea cunoștințelor fundamentale și de specialitate (scris) + susținerea lucrării de licență (oral). Sesiune: iulie.</div>
+      </div>
+      <div class="bcard">
+        <div class="bn">454<span style="font-size:18px;color:#bcb0e6"> ore</span></div>
+        <div class="bt">Discipline facultative</div>
+        <div class="bd">Opțiuni suplimentare: optoelectronică, sisteme de apărare antiaeriană, rețele tactice, permis de conducere ș.a. În afara celor 240 ECTS.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Structura orelor</div>
+      <h2>Cum se împart cele 2936 de ore universitare</h2>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div class="note">
+      <b>Despre această pagină.</b> Este o prezentare accesibilă, pentru studenți, a planului de învățământ
+      al programului MSSA (promoția 2026–2030). Pentru valori oficiale — credite, forme de evaluare, condiții
+      de promovare — documentul de referință rămâne <span class="gold">planul de învățământ aprobat</span>
+      al Facultății de Sisteme de Securitate Aeriană.
+    </div>
+    <div>
+      <b>FSSA</b> · Facultatea de Sisteme de Securitate Aeriană<br>
+      Academia Forțelor Aeriene „Henri Coandă", Brașov<br>
+      <span class="gold mono">Plan de studii · 2026–2030</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const D = {"meta": {"code": "MSSA", "full": "Managementul Sistemelor de Supraveghere Aeriană", "cohort": "2026–2030", "years": 4, "sems": 8, "ects": 240, "hours": 2936, "hours_by_cat": {"Fundamentale": 434, "Specializare": 2222, "Complementare": 280}, "sem_hours": [336, 336, 336, 432, 336, 432, 364, 364], "mil_ects": 60, "fac_hours": 454, "lic_ects": 10}, "practica": [{"an": "II", "sem": 4, "spt": 4, "ore": 96, "ects": 4}, {"an": "III", "sem": 6, "spt": 4, "ore": 96, "ects": 4}, {"an": "IV", "sem": 8, "spt": 3, "ore": 70, "ects": 3}], "disc": [{"nr": 1, "name": "Limba engleză", "code": "Eng-FSSA", "cat": "Fundamentale", "total": 84, "sems": [{"sem": 1, "C": 14, "S": 0, "L": 28, "A": 0, "ECTS": 4, "ev": "E"}, {"sem": 2, "C": 14, "S": 0, "L": 28, "A": 0, "ECTS": 4, "ev": "E"}], "elective": null}, {"nr": 2, "name": "Matematica aplicată", "code": "Mate-FSSA", "cat": "Fundamentale", "total": 70, "sems": [{"sem": 1, "C": 28, "S": 28, "L": 14, "A": 0, "ECTS": 5, "ev": "E"}], "elective": null}, {"nr": 3, "name": "Fizica", "code": "Fizica-FSSA", "cat": "Fundamentale", "total": 42, "sems": [{"sem": 1, "C": 28, "S": 0, "L": 14, "A": 0, "ECTS": 5, "ev": "E"}], "elective": null}, {"nr": 4, "name": "Istorie militară", "code": "IstMil-FSSA", "cat": "Fundamentale", "total": 28, "sems": [{"sem": 1, "C": 14, "S": 14, "L": 0, "A": 0, "ECTS": 2, "ev": "V"}], "elective": null}, {"nr": 5, "name": "Bazele managementului", "code": "BzMANAG-FSSA", "cat": "Fundamentale", "total": 42, "sems": [{"sem": 2, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "V"}], "elective": null}, {"nr": 6, "name": "Etică si integritate academică", "code": "Etica", "cat": "Fundamentale", "total": 42, "sems": [{"sem": 3, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}], "elective": null}, {"nr": 7, "name": "Teoria comunicării și relații publice", "code": "Comunicare-FSSA", "cat": "Fundamentale", "total": 42, "sems": [{"sem": 3, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 8, "name": "Fundamente ale artei militare", "code": "EIAMil-FSSA", "cat": "Fundamentale", "total": 42, "sems": [{"sem": 4, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 9, "name": "Informatică aplicată", "code": "InfoA-FSSA", "cat": "Fundamentale", "total": 42, "sems": [{"sem": 2, "C": 28, "S": 0, "L": 14, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 1, "name": "Securitate militară", "code": "SecMil-FSSA", "cat": "Specializare", "total": 42, "sems": [{"sem": 1, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "V"}], "elective": null}, {"nr": 2, "name": "Măsurarea, achiziția și afișarea datelor", "code": "MAAD", "cat": "Specializare", "total": 98, "sems": [{"sem": 1, "C": 28, "S": 14, "L": 14, "A": 0, "ECTS": 5, "ev": "E"}, {"sem": 2, "C": 28, "S": 0, "L": 14, "A": 0, "ECTS": 4, "ev": "E"}], "elective": null}, {"nr": 3, "name": "Circuite electrice și sisteme de conversie electromecanică", "code": "CESCEI", "cat": "Specializare", "total": 84, "sems": [{"sem": 2, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "V"}, {"sem": 3, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "V"}], "elective": null}, {"nr": 4, "name": "Componente și dispozitive electronice", "code": "CDE", "cat": "Specializare", "total": 42, "sems": [{"sem": 2, "C": 28, "S": 0, "L": 14, "A": 0, "ECTS": 4, "ev": "E"}], "elective": null}, {"nr": 5, "name": "Bazele radiolocației", "code": "BzRdlc", "cat": "Specializare", "total": 42, "sems": [{"sem": 2, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 6, "name": "Managementul acțiunii militare", "code": "ManagAMil-FSSA", "cat": "Specializare", "total": 42, "sems": [{"sem": 5, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 7, "name": "Managementul sistemelor de supraveghere aeriană", "code": "MSSA", "cat": "Specializare", "total": 28, "sems": [{"sem": 7, "C": 14, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}], "elective": null}, {"nr": 8, "name": "Educație fizică I", "code": "EdFIZ-I-FSSA", "cat": "Specializare", "total": 28, "sems": [{"sem": 1, "C": 0, "S": 0, "L": 0, "A": 14, "ECTS": 2, "ev": "V"}, {"sem": 2, "C": 0, "S": 0, "L": 0, "A": 14, "ECTS": 2, "ev": "V"}], "elective": null}, {"nr": 9, "name": "Probabilitati și statistica matematica", "code": "Probabilitati", "cat": "Specializare", "total": 28, "sems": [{"sem": 2, "C": 14, "S": 0, "L": 14, "A": 0, "ECTS": 2, "ev": "V"}], "elective": null}, {"nr": 10, "name": "Educație fizică II", "code": "EdFiz-II-FSSA", "cat": "Specializare", "total": 28, "sems": [{"sem": 3, "C": 0, "S": 0, "L": 0, "A": 14, "ECTS": 2, "ev": "V"}, {"sem": 4, "C": 0, "S": 0, "L": 0, "A": 14, "ECTS": 2, "ev": "V"}], "elective": null}, {"nr": 11, "name": "Engleză de specialitate I", "code": "EngS-I", "cat": "Specializare", "total": 84, "sems": [{"sem": 3, "C": 14, "S": 0, "L": 28, "A": 0, "ECTS": 4, "ev": "E"}, {"sem": 4, "C": 14, "S": 0, "L": 28, "A": 0, "ECTS": 4, "ev": "E"}], "elective": null}, {"nr": 12, "name": "Semnale și circuite electronice pentru radiolocație și război electronic", "code": "SCERdlcRz", "cat": "Specializare", "total": 98, "sems": [{"sem": 3, "C": 28, "S": 14, "L": 14, "A": 0, "ECTS": 5, "ev": "E"}, {"sem": 4, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 13, "name": "Antene și propagarea undelor electromagnetice", "code": "Antene", "cat": "Specializare", "total": 84, "sems": [{"sem": 3, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "E"}, {"sem": 4, "C": 28, "S": 0, "L": 14, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 14, "name": "Compatibilitate electromagnetică", "code": "CElectromag", "cat": "Specializare", "total": 42, "sems": [{"sem": 4, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}], "elective": null}, {"nr": 15, "name": "Psihosociologia grupurilor organizaţionale", "code": "PsihoGO-FSSA", "cat": "Specializare", "total": 28, "sems": [{"sem": 4, "C": 14, "S": 14, "L": 0, "A": 0, "ECTS": 2, "ev": "V"}], "elective": null}, {"nr": 16, "name": "Bazele supravegherii spațiului aerian", "code": "BzSSA", "cat": "Specializare", "total": 98, "sems": [{"sem": 3, "C": 28, "S": 14, "L": 0, "A": 14, "ECTS": 5, "ev": "E"}, {"sem": 4, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}], "elective": null}, {"nr": 17, "name": "Psihologia liderului", "code": "PsihoL", "cat": "Specializare", "total": 42, "sems": [{"sem": 4, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 18, "name": "Practică de specialitate I", "code": "Practica-I-FSSA", "cat": "Specializare", "total": 96, "sems": [{"sem": 4, "C": 0, "S": 0, "L": 0, "A": 96, "ECTS": 4, "ev": "V"}], "elective": null}, {"nr": 19, "name": "Educație fizică III", "code": "EdFIZ-III-FSSA", "cat": "Specializare", "total": 28, "sems": [{"sem": 5, "C": 0, "S": 0, "L": 0, "A": 14, "ECTS": 2, "ev": "V"}, {"sem": 6, "C": 0, "S": 0, "L": 0, "A": 14, "ECTS": 2, "ev": "V"}], "elective": null}, {"nr": 20, "name": "Engleză de specialitate II", "code": "EngS-II", "cat": "Specializare", "total": 84, "sems": [{"sem": 5, "C": 14, "S": 0, "L": 28, "A": 0, "ECTS": 4, "ev": "E"}, {"sem": 6, "C": 14, "S": 0, "L": 28, "A": 0, "ECTS": 4, "ev": "E"}], "elective": null}, {"nr": 21, "name": "Tactică de specialitate pentru radiolocație I", "code": "TSRdlc-I", "cat": "Specializare", "total": 84, "sems": [{"sem": 5, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "E"}, {"sem": 6, "C": 14, "S": 14, "L": 0, "A": 14, "ECTS": 3, "ev": "V"}], "elective": "track", "alt": {"name": "Tactică de specialitate pentru război electronic I", "code": "TSRzEl-I"}}, {"nr": 22, "name": "Leadership", "code": "Leader", "cat": "Specializare", "total": 42, "sems": [{"sem": 5, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "E"}], "elective": null}, {"nr": 23, "name": "Construcția și funcționarea instalațiilor de radiolocație I", "code": "CFIR-I", "cat": "Specializare", "total": 98, "sems": [{"sem": 5, "C": 28, "S": 14, "L": 0, "A": 28, "ECTS": 7, "ev": "E"}, {"sem": 6, "C": 14, "S": 14, "L": 0, "A": 0, "ECTS": 2, "ev": "V"}], "elective": "track", "alt": {"name": "Construcția și funcționarea sistemelor de război electronic I", "code": "CFSRE-I"}}, {"nr": 24, "name": "Sisteme aeriene fără pilot", "code": "SistAFP", "cat": "Specializare", "total": 42, "sems": [{"sem": 6, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": "free", "alt": {"name": "Aplicații spațiale în domeniul militar", "code": "ApSpatiu-FSSA"}}, {"nr": 25, "name": "Securitate cibernetică", "code": "SecCiber", "cat": "Specializare", "total": 42, "sems": [{"sem": 6, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 26, "name": "Război electronic", "code": "RzEL", "cat": "Specializare", "total": 42, "sems": [{"sem": 6, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 27, "name": "Managementul spațiului aerian", "code": "ManagSA-FSSA", "cat": "Specializare", "total": 42, "sems": [{"sem": 6, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 28, "name": "Pregătirea economiei naționale și a teritoriului pentru apărare", "code": "PENTA-FSSA", "cat": "Specializare", "total": 42, "sems": [{"sem": 5, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}], "elective": "free", "alt": {"name": "Protecția mediului în armata României", "code": "PMediu"}}, {"nr": 29, "name": "Practică de specialitate II", "code": "Practica-II-FSSA", "cat": "Specializare", "total": 96, "sems": [{"sem": 6, "C": 0, "S": 0, "L": 0, "A": 96, "ECTS": 4, "ev": "V"}], "elective": null}, {"nr": 30, "name": "Educație fizică IV", "code": "EdFiz-IV-FSSA", "cat": "Specializare", "total": 28, "sems": [{"sem": 7, "C": 0, "S": 0, "L": 0, "A": 14, "ECTS": 2, "ev": "V"}, {"sem": 8, "C": 0, "S": 0, "L": 0, "A": 14, "ECTS": 2, "ev": "V"}], "elective": null}, {"nr": 31, "name": "Engleză de specialitate III", "code": "EngS-III", "cat": "Specializare", "total": 70, "sems": [{"sem": 7, "C": 14, "S": 0, "L": 28, "A": 0, "ECTS": 4, "ev": "E"}, {"sem": 8, "C": 14, "S": 0, "L": 14, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 32, "name": "Tactică de specialitate pentru radiolocație II", "code": "TSRdLc-II", "cat": "Specializare", "total": 98, "sems": [{"sem": 7, "C": 28, "S": 14, "L": 0, "A": 14, "ECTS": 5, "ev": "E"}, {"sem": 8, "C": 14, "S": 14, "L": 0, "A": 14, "ECTS": 5, "ev": "E"}], "elective": "track", "alt": {"name": "Tactică de specialitate pentru război electronic II", "code": "TSRzEl-II"}}, {"nr": 33, "name": "Construcția și funcționarea instalațiilor de radiolocație II", "code": "CFIR-II", "cat": "Specializare", "total": 70, "sems": [{"sem": 7, "C": 28, "S": 28, "L": 14, "A": 0, "ECTS": 5, "ev": "E"}], "elective": "track", "alt": {"name": "Construcția și funcționarea sistemelor de război electronic II", "code": "CFSRE-II"}}, {"nr": 34, "name": "Prelucrare numerică a semnalelor specifice de radilocație și război electronic", "code": "PrelNr", "cat": "Specializare", "total": 42, "sems": [{"sem": 7, "C": 28, "S": 0, "L": 14, "A": 0, "ECTS": 4, "ev": "E"}], "elective": null}, {"nr": 35, "name": "Documentare și elaborarea lucrării de licență I", "code": null, "cat": "Specializare", "total": 28, "sems": [{"sem": 7, "C": 0, "S": 0, "L": 0, "A": 28, "ECTS": null, "ev": null}], "elective": null}, {"nr": 36, "name": "Mentenanța sistemelor radar", "code": "Mentenanta", "cat": "Specializare", "total": 42, "sems": [{"sem": 8, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 5, "ev": "E"}], "elective": "track", "alt": {"name": "Război electronic în comunicații", "code": "RzElCom"}}, {"nr": 37, "name": "Sisteme de reglare automată din instalațiile de radiolocație", "code": "ReglAuto", "cat": "Specializare", "total": 42, "sems": [{"sem": 8, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "E"}], "elective": null}, {"nr": 38, "name": "Instalații de protecție la bruiaj", "code": "Bruiaj", "cat": "Specializare", "total": 28, "sems": [{"sem": 8, "C": 14, "S": 14, "L": 0, "A": 0, "ECTS": 2, "ev": "E"}], "elective": null}, {"nr": 39, "name": "Documentare și elaborarea lucrării de licență II", "code": null, "cat": "Specializare", "total": 28, "sems": [{"sem": 8, "C": 0, "S": 0, "L": 0, "A": 28, "ECTS": null, "ev": null}], "elective": null}, {"nr": 40, "name": "Practică de specialitate III", "code": "Practica-III-FSSA", "cat": "Specializare", "total": 70, "sems": [{"sem": 8, "C": 0, "S": 0, "L": 0, "A": 70, "ECTS": 3, "ev": "V"}], "elective": null}, {"nr": 1, "name": "Rețele de calculatoare", "code": "Retele-FSSA", "cat": "Complementare", "total": 42, "sems": [{"sem": 1, "C": 14, "S": 0, "L": 28, "A": 0, "ECTS": 3, "ev": "E"}], "elective": null}, {"nr": 2, "name": "Tehnică militară și sisteme de armament", "code": "TehMilSA", "cat": "Complementare", "total": 42, "sems": [{"sem": 6, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}], "elective": null}, {"nr": 3, "name": "Metodologia cercetării științifice", "code": "MCSt-FSSA", "cat": "Complementare", "total": 42, "sems": [{"sem": 5, "C": 14, "S": 14, "L": 0, "A": 14, "ECTS": 3, "ev": "V"}], "elective": null}, {"nr": 4, "name": "Logistică militară", "code": "LMil-FSSA", "cat": "Complementare", "total": 42, "sems": [{"sem": 7, "C": 28, "S": 14, "L": 0, "A": 0, "ECTS": 4, "ev": "V"}], "elective": null}, {"nr": 5, "name": "Limba franceză", "code": "Fr", "cat": "Complementare", "total": 28, "sems": [{"sem": 8, "C": 14, "S": 14, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}], "elective": "free", "alt": {"name": "Elemente de drept. Drept internațional umanitar", "code": "Drept-FSSA"}}, {"nr": 6, "name": "Protecție psihologică în acțiuni militare", "code": "CoMind", "cat": "Complementare", "total": 84, "sems": [{"sem": 7, "C": 14, "S": 28, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}, {"sem": 8, "C": 14, "S": 28, "L": 0, "A": 0, "ECTS": 3, "ev": "V"}], "elective": null}]};
+let track = 'radar';
+let activeSem = 1;
+const catMeta = {Fundamentale:['fund','Fundamentală'],Specializare:['spec','Specializare'],Complementare:['comp','Complementară']};
+const semWeeks = {1:'14 săptămâni',2:'17 săptămâni (14 OD + 3 PM)',3:'14 săptămâni',4:'18 săptămâni (14 OD + 4 PS)',5:'14 săptămâni',6:'18 săptămâni (14 OD + 4 PS)',7:'15 săptămâni (14 OD + 1 DELL)',8:'15 săptămâni (11 OD + 3 PS + 1 DELL)'};
+
+// --- build year/semester nav ---
+const yearMap=[['Anul I',[1,2]],['Anul II',[3,4]],['Anul III',[5,6]],['Anul IV',[7,8]]];
+const yearsEl=document.getElementById('years');
+yearMap.forEach(([yl,sems])=>{
+  const g=document.createElement('div');g.className='ygroup';
+  g.innerHTML=`<div class="yl">${yl}</div>`;
+  const pills=document.createElement('div');pills.className='sempills';
+  sems.forEach(s=>{
+    const b=document.createElement('button');b.className='sp'+(s===activeSem?' on':'');
+    b.dataset.sem=s;b.setAttribute('aria-label','Semestrul '+s);
+    b.innerHTML=`<div class="spn">SEM</div><div class="spk">${s}</div>`;
+    b.onclick=()=>{activeSem=s;renderPanel();syncPills();};
+    pills.appendChild(b);
+  });
+  g.appendChild(pills);yearsEl.appendChild(g);
+});
+function syncPills(){document.querySelectorAll('.sp').forEach(p=>p.classList.toggle('on',+p.dataset.sem===activeSem));}
+
+// --- evaluation badge ---
+function evBadge(ev){
+  if(ev==='E')return '<span class="ev-badge ev-E">Examen</span>';
+  if(ev==='V')return '<span class="ev-badge ev-V">Colocviu</span>';
+  return '<span class="ev-badge ev-none">se continuă</span>';
+}
+function hoursHTML(s){
+  const parts=[];
+  if(s.C)parts.push(`<span class="hp"><b>C</b> ${s.C}</span>`);
+  if(s.S)parts.push(`<span class="hp"><b>S</b> ${s.S}</span>`);
+  if(s.L)parts.push(`<span class="hp"><b>L</b> ${s.L}</span>`);
+  if(s.A)parts.push(`<span class="hp"><b>A</b> ${s.A}</span>`);
+  return parts.join('');
+}
+
+function card(d,s){
+  const [ck,clab]=catMeta[d.cat];
+  let cls='card', stripe=`stripe st-${ck}`, catdot=`cdot cd-${ck}`;
+  let elecTag='', altBlock='';
+  if(d.elective==='track'){
+    const isRadar=track==='radar';
+    cls+=' elec '+(isRadar?'radar':'ew');
+    stripe=`stripe tr-${isRadar?'radar':'ew'}`;
+    const shown = isRadar ? {name:d.name,code:d.code} : d.alt;
+    const hidden = isRadar ? d.alt : {name:d.name,code:d.code};
+    elecTag=`<span class="elec-tag ${isRadar?'radar':'ew'}">Traseu ${isRadar?'Radiolocație':'Război electr.'}</span>`;
+    // override displayed name with the chosen track's discipline
+    d=Object.assign({},d,{_disp:shown,_alt:hidden});
+    altBlock=`<div class="alt dim"><div class="alabel">Celălalt traseu</div>
+      <span class="aname">${hidden.name}</span><span class="acode">${hidden.code||''}</span></div>`;
+  } else if(d.elective==='free'){
+    cls+=' elec';
+    elecTag=`<span class="elec-tag free">Alegi una</span>`;
+    altBlock=`<div class="alt"><div class="alabel">Sau</div>
+      <span class="aname">${d.alt.name}</span><span class="acode">${d.alt.code||''}</span></div>`;
+  }
+  const disp = d._disp || {name:d.name,code:d.code};
+  const ects = s.ECTS!=null ? `<div class="ects"><span class="ev">${s.ECTS}</span><span class="el">ECTS</span></div>` : '';
+  const hh=hoursHTML(s);
+  return `<div class="${cls}">
+    <div class="${stripe}"></div>
+    <div class="card-top">
+      <span class="cat">${elecTag||`<span class="${catdot}"></span>${clab}`}</span>
+      ${ects}
+    </div>
+    <div class="cname">${disp.name}</div>
+    ${disp.code?`<div><span class="code">${disp.code}</span></div>`:''}
+    ${altBlock}
+    <div class="card-foot">
+      <div class="hours">${hh||'<span class="hp">—</span>'}</div>
+      ${evBadge(s.ev)}
+    </div>
+  </div>`;
+}
+
+function renderPanel(){
+  // gather disciplines present in activeSem
+  const items=[];
+  D.disc.forEach(d=>{
+    const s=d.sems.find(x=>x.sem===activeSem);
+    if(s)items.push([d,s]);
+  });
+  // order: Fundamentale, Specializare, Complementare
+  const order={Fundamentale:0,Specializare:1,Complementare:2};
+  items.sort((a,b)=>order[a[0].cat]-order[b[0].cat] || a[0].nr-b[0].nr);
+  // chips
+  let ects=0,ore=0,nE=0,nV=0;
+  items.forEach(([d,s])=>{ if(s.ECTS)ects+=s.ECTS; ore+=(s.C+s.S+s.L+s.A);
+    if(s.ev==='E')nE++; if(s.ev==='V')nV++; });
+  const anNum=['','I','I','II','II','III','III','IV','IV'][activeSem];
+  const html=`
+    <div class="panel-head">
+      <div class="ttl"><h3>Semestrul ${activeSem} · Anul ${anNum}</h3>
+        <div class="sub">${semWeeks[activeSem]}</div></div>
+      <div class="chips">
+        <div class="chip gold"><div class="cn">${ects}</div><div class="cl">ECTS</div></div>
+        <div class="chip"><div class="cn">${ore}</div><div class="cl">ore</div></div>
+        <div class="chip"><div class="cn">${nE}</div><div class="cl">examene</div></div>
+        <div class="chip"><div class="cn">${nV}</div><div class="cl">colocvii</div></div>
+      </div>
+    </div>
+    <div class="grid">${items.map(([d,s])=>card(d,s)).join('')}</div>`;
+  document.getElementById('panel').innerHTML=html;
+}
+
+// --- track toggle ---
+document.querySelectorAll('.toggle button').forEach(b=>{
+  b.onclick=()=>{
+    track=b.dataset.t;
+    document.querySelectorAll('.toggle button').forEach(x=>{
+      const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);
+    });
+    renderPanel();
+  };
+});
+
+// --- practica stages ---
+document.getElementById('prac').innerHTML = D.practica.map(p=>
+  `<div class="stage"><span class="sa">An ${p.an} · S${p.sem}</span>
+   <span class="so">${p.ore} h · ${p.ects} ECTS</span></div>`).join('');
+
+// --- category bars ---
+const hbc=D.meta.hours_by_cat;const maxH=Math.max(...Object.values(hbc));
+const barColors={Fundamentale:'var(--c-fund)',Specializare:'var(--c-spec)',Complementare:'var(--c-comp)'};
+const barLabels={Fundamentale:'Discipline fundamentale',Specializare:'Discipline de specializare',Complementare:'Discipline complementare'};
+document.getElementById('bars').innerHTML=Object.keys(hbc).map(k=>{
+  const pct=(hbc[k]/D.meta.hours*100).toFixed(1).replace('.',',');
+  return `<div class="bar-row">
+    <div class="bl"><span class="bname"><span class="cdot" style="background:${barColors[k]}"></span>${barLabels[k]}</span>
+      <span class="bv">${hbc[k]} ore · ${pct}%</span></div>
+    <div class="track"><div class="fill" style="width:0;background:${barColors[k]}" data-w="${(hbc[k]/maxH*100).toFixed(1)}"></div></div>
+  </div>`;}).join('');
+// animate bars when scrolled into view
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.disconnect();}}),{threshold:.3});
+io.observe(document.getElementById('bars'));
+
+renderPanel();
+</script>
+</body>
+</html>
